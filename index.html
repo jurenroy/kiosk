@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MGB-X KIOSK</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('background.gif') no-repeat center center fixed;
+      background-size: cover;
+      filter: blur(6px) brightness(0.6); /* dimmed blur for contrast */
+      z-index: -1;
+    }
+
+    .main-container {
+      position: relative;
+      width: 800px;
+      height: 800px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-logo {
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      transition: all 0.5s ease;
+      cursor: pointer;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.1); /* glassmorphism */
+      border: 3px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .main-container.active .main-logo {
+      width: 180px;
+      height: 180px;
+      background: white;
+    }
+
+    .button-grid {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 700px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 5;
+    }
+
+    .main-container.active .button-grid {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card {
+      width: 270px;
+      height: 270px;
+      background: rgba(255, 255, 255, 0.1); /* glassmorphism */
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 0 10px rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      padding: 15px;
+      box-sizing: border-box;
+      position: relative;
+      user-select: none;
+      color: #fff;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      border-color: #00ffc8;
+      box-shadow:
+        0 0 20px rgba(0, 255, 200, 0.8),
+        0 0 30px rgba(0, 255, 200, 0.4);
+      cursor: pointer;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from {
+        box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+      }
+      to {
+        box-shadow: 0 0 20px rgba(0, 255, 200, 1);
+      }
+    }
+
+    .top-left {
+      border-top-left-radius: 100%;
+    }
+    .top-right {
+      border-top-right-radius: 100%;
+    }
+    .bottom-right {
+      border-bottom-right-radius: 100%;
+    }
+    .bottom-left {
+      border-bottom-left-radius: 100%;
+    }
+
+    .top-left img { margin-left: auto; margin-right: 0; }
+    .top-right img { margin-left: 0; margin-right: auto; }
+    .bottom-left img { margin-left: auto; margin-right: 0; }
+    .bottom-right img { margin-left: 0; margin-right: auto; }
+
+    .card img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card p {
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+    .footer {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #ccc;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 0;
+  z-index: 20;
+  backdrop-filter: blur(5px);
+  font-size: 5px;
+}
+
+.footer a {
+  color: #00ffc8;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+  </style>
+</head>
+<body>
+
+<div class="main-container" id="launcher">
+  <!-- Main logo in center -->
+  <img src="MGBlogo.png" alt="MGB logo" class="main-logo" id="mainLogo" />
+
+  <!-- Cards with Gaming-Style Logos -->
+  <div class="button-grid" role="list">
+    <!-- Online Application -->
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJR31WGhKVgvT94ZO3mUftvy6RsgKwTOhH95Zpa2OWjzciXg/viewform" target="_blank" class="card top-left" aria-label="Online Application">
+      <img src="otpclear.gif" alt="Gaming Controller Icon" />
+      <p style="margin: 0; margin-left: -20px;">ORE SAMPLE <br>TRANSPORT <br>CERTIFICATE</p>
+    </a>
+  
+    <!-- Online Payment -->
+    <a href="https://www.lbp-eservices.com/egps/portal/Merchants.jsp" target="_blank" class="card top-right" aria-label="Online Payment">
+      <img src="opclear.gif" alt="Gaming Style Logo" />
+      <p>Online<br>Payment</p>
+    </a>
+  
+    <!-- Certificate of Appearance -->
+    <a href="http://172.31.10.156:8003/" target="_blank" class="card bottom-left" aria-label="Certificate of Appearance">
+      <p>Certificate<br>of Appearance</p>
+      <img src="caclear.gif" alt="Satisfaction Icon" />
+    </a>
+  
+    <!-- Client Satisfactory Measurement -->
+    <a href="http://172.31.10.156:8002/" target="_blank" class="card bottom-right" aria-label="Client Satisfaction">
+      <p style="margin: 0;">Client<br>Satisfactory<br>Measurement</p>
+      <img src="csmclear.gif" alt="100% Satisfaction Badge" />
+    </a>
+  </div>
+</div>
+
+<script>
+  const launcher = document.getElementById('launcher');
+  const logo = document.getElementById('mainLogo');
+
+  logo.addEventListener('click', () => {
+    launcher.classList.toggle('active');
+  });
+</script>
+<footer class="footer">
+  Juren Roy R. Abragan | <a href="mailto:baddergenius@gmail.com">baddergenius@gmail.com</a>
+</footer>
+
+</body>
+</html>
